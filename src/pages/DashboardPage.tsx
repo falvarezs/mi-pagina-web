@@ -107,25 +107,6 @@ const primaryActionButton: React.CSSProperties = {
   fontFamily: "'Montserrat', sans-serif",
 };
 
-const dangerButton: React.CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: '10px 16px',
-  backgroundColor: '#dc2626',
-  color: '#ffffff',
-  fontWeight: 600,
-  borderRadius: '8px',
-  border: 'none',
-  cursor: 'pointer',
-  fontSize: '13px',
-  minHeight: '40px',
-  transition: 'all 0.2s',
-  WebkitAppearance: 'none',
-  appearance: 'none',
-  fontFamily: "'Montserrat', sans-serif",
-};
-
 const outlineDangerButton: React.CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',

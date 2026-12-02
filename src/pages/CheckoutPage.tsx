@@ -393,6 +393,7 @@ export function CheckoutPage({ courseId, onNavigate }: CheckoutPageProps) {
               style={{ 
                 background: 'linear-gradient(135deg, rgba(255, 107, 107, 0.15) 0%, rgba(245, 158, 11, 0.15) 100%)',
                 backdropFilter: 'blur(10px)',
+                WebkitBackdropFilter: 'blur(10px)',
               }}
             >
               <p className="text-xs uppercase tracking-widest text-gray-300 mb-2 text-center font-semibold">

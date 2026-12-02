@@ -29,12 +29,93 @@ export interface Course {
   thumbnail: string;
   trailerUrl: string;
   featured: boolean;
+  /** Etiqueta promocional sobre la imagen del curso (ej. "Solo por Navidad") */
+  promoBadge?: string;
   whatYouLearn: string[];
   includes: string[];
   modules: Module[];
 }
 
 export const courses: Course[] = [
+  {
+    id: 4,
+    title: 'Panadería Dulce Navideña 2026',
+    slug: 'panettone-navideno',
+    shortDescription: 'Capuchones, panettone artesanal y torta negra express: toda la panadería dulce de Navidad, paso a paso',
+    fullDescription: 'Aprende a preparar la panadería dulce navideña completa: capuchones, panettone artesanal y torta negra express, desde la masa hasta el último detalle de decoración. Empezamos por los capuchones, seguimos con la masa de panettone amasada hasta el punto de ventana, la glasa de almendras y el armado en molde, y cerramos con el horneado boca abajo para lograr el copete alto y la miga esponjosa. Después preparamos los rellenos y glaseados que lo hacen irresistible: ganache de chocolate, ganache de ponche crema, glaseado de cacao y glaseado real. Terminamos con una torta negra express y el decorado final del panettone y la torta, listos para regalar o vender en temporada. Incluye 13 videos paso a paso, receta completa, tiempos de fermentación y todos los trucos para que tu panettone no se baje al sacarlo del horno.',
+    price: 13.99,
+    currency: 'USD',
+    category: 'Navidad',
+    level: 'Intermedio',
+    duration: '1 hora 11 minutos',
+    studentsCount: 0,
+    rating: 5.0,
+    reviewsCount: 0,
+    thumbnail: '/yulia/panettone-navideno.jpg',
+    trailerUrl: 'https://www.youtube.com/embed/AUAluBiLzTM',
+    featured: true,
+    promoBadge: 'Solo por Navidad',
+    whatYouLearn: [
+      'Preparar capuchones y masas dulces navideñas',
+      'Amasar el panettone hasta el punto de ventana',
+      'Hacer la glasa de almendras y el armado en molde',
+      'Hornear boca abajo para lograr copete alto y miga esponjosa',
+      'Rellenar y glasear con ganache de chocolate y ponche crema',
+      'Montar una torta negra express y decorarla como profesional'
+    ],
+    includes: [
+      '13 videos paso a paso del proceso completo',
+      'Recetario descargable en PDF',
+      'Lista de ingredientes y proveedores',
+      'Guía de tiempos de fermentación',
+      'Acceso de por vida al contenido'
+    ],
+    modules: [
+      {
+        id: 'm1',
+        title: 'Módulo 1: Bienvenida y Capuchones',
+        lessons: [
+          { id: 'l1', title: 'Bienvenida al curso de panadería dulce navideña', duration: '0:49', videoUrl: 'https://www.youtube.com/embed/AUAluBiLzTM' },
+          { id: 'l2', title: 'Capuchones', duration: '3:40', videoUrl: 'https://www.youtube.com/embed/vU4yuHOSOto' }
+        ]
+      },
+      {
+        id: 'm2',
+        title: 'Módulo 2: Masa, Glasa y Armado',
+        lessons: [
+          { id: 'l3', title: 'Masa de panettone', duration: '15:16', videoUrl: 'https://www.youtube.com/embed/b09UuqpVZ8g' },
+          { id: 'l4', title: 'Glasa de almendras', duration: '3:48', videoUrl: 'https://www.youtube.com/embed/lEoVk3I2cYM' },
+          { id: 'l5', title: 'Armado del panettone', duration: '6:54', videoUrl: 'https://www.youtube.com/embed/N9Wf4_reFDA' }
+        ]
+      },
+      {
+        id: 'm3',
+        title: 'Módulo 3: Horneado y Rellenos',
+        lessons: [
+          { id: 'l6', title: 'Horneado del panettone', duration: '2:45', videoUrl: 'https://www.youtube.com/embed/0C-pYlJBOuw' },
+          { id: 'l7', title: 'Ganache de chocolate', duration: '4:54', videoUrl: 'https://www.youtube.com/embed/rg02JX5xdEA' },
+          { id: 'l8', title: 'Ganache de ponche crema', duration: '5:53', videoUrl: 'https://www.youtube.com/embed/Dp7KXdZT2Ag' }
+        ]
+      },
+      {
+        id: 'm4',
+        title: 'Módulo 4: Glaseados y Acabado del Panettone',
+        lessons: [
+          { id: 'l9', title: 'Glaseado de cacao', duration: '5:17', videoUrl: 'https://www.youtube.com/embed/wlKdKIur1O4' },
+          { id: 'l10', title: 'Glaseado real', duration: '3:06', videoUrl: 'https://www.youtube.com/embed/dEdgYMSa2_I' },
+          { id: 'l11', title: 'Relleno y glaseado del panettone', duration: '7:03', videoUrl: 'https://www.youtube.com/embed/6gcFp8Y0PJs' }
+        ]
+      },
+      {
+        id: 'm5',
+        title: 'Módulo 5: Torta Negra Express y Decoración',
+        lessons: [
+          { id: 'l12', title: 'Torta negra express', duration: '8:24', videoUrl: 'https://www.youtube.com/embed/kOtaf6mzt-E' },
+          { id: 'l13', title: 'Decorado de torta negra y panettone', duration: '2:56', videoUrl: 'https://www.youtube.com/embed/AuhytkD4CLk' }
+        ]
+      }
+    ]
+  },
   {
     id: 1,
     title: 'Pastelería Saludable',
@@ -269,5 +350,5 @@ export const getCoursesByCategory = (category: string): Course[] => {
   return courses.filter(course => course.category === category);
 };
 
-export const categories = ['Todos', 'Pastelería', 'Galletas', 'Chocolate'];
+export const categories = ['Todos', 'Pastelería', 'Galletas', 'Chocolate', 'Navidad'];
 export const levels = ['Todos', 'Principiante', 'Intermedio', 'Avanzado'];

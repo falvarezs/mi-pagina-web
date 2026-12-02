@@ -190,11 +190,18 @@ export function WatchCoursePage({ courseId, onNavigate }: WatchCoursePageProps) 
 
   const course = courses.find(c => c.id === Number(courseId));
   const allLessons = course ? course.modules.flatMap(m => m.lessons) : [];
-  const currentLesson = allLessons[activeLesson];
+  const safeLessonIndex = Math.min(activeLesson, Math.max(allLessons.length - 1, 0));
+  const currentLesson = allLessons[safeLessonIndex];
 
   const progressPercent = allLessons.length > 0
     ? Math.round((completedLessons.size / allLessons.length) * 100)
     : 0;
+
+  // Al cambiar de curso, volver siempre a la primera lección
+  useEffect(() => {
+    setActiveLesson(0);
+    setCompletedLessons(new Set());
+  }, [courseId]);
 
   useEffect(() => {
     const checkAccess = async () => {
@@ -327,8 +334,8 @@ export function WatchCoursePage({ courseId, onNavigate }: WatchCoursePageProps) 
   }
 
   const isLessonCompleted = completedLessons.has(currentLesson?.id || '');
-  const isPrevDisabled = activeLesson === 0;
-  const isNextDisabled = activeLesson === allLessons.length - 1;
+  const isPrevDisabled = safeLessonIndex === 0;
+  const isNextDisabled = safeLessonIndex === allLessons.length - 1;
 
   return (
     <div className="min-h-screen bg-gray-900 w-full overflow-x-hidden">
@@ -349,6 +356,7 @@ export function WatchCoursePage({ courseId, onNavigate }: WatchCoursePageProps) 
               title={currentLesson?.title || course.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
               allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </div>
@@ -377,7 +385,7 @@ export function WatchCoursePage({ courseId, onNavigate }: WatchCoursePageProps) 
                   </svg>
                   {currentLesson?.duration || ''}
                 </span>
-                <span>Lección {activeLesson + 1} de {allLessons.length}</span>
+                <span>Lección {safeLessonIndex + 1} de {allLessons.length}</span>
                 {isLessonCompleted && (
                   <span className="flex items-center gap-1 text-green-400">
                     <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -409,7 +417,7 @@ export function WatchCoursePage({ courseId, onNavigate }: WatchCoursePageProps) 
 
               {/* Anterior */}
               <button
-                onClick={() => changeLesson(Math.max(0, activeLesson - 1))}
+                onClick={() => changeLesson(Math.max(0, safeLessonIndex - 1))}
                 disabled={isPrevDisabled}
                 style={isPrevDisabled ? navButtonDisabled : navButtonActive}
               >
@@ -418,7 +426,7 @@ export function WatchCoursePage({ courseId, onNavigate }: WatchCoursePageProps) 
 
               {/* Siguiente */}
               <button
-                onClick={() => changeLesson(Math.min(allLessons.length - 1, activeLesson + 1))}
+                onClick={() => changeLesson(Math.min(allLessons.length - 1, safeLessonIndex + 1))}
                 disabled={isNextDisabled}
                 style={isNextDisabled ? navButtonDisabled : nextButtonStyle}
               >
@@ -506,7 +514,7 @@ export function WatchCoursePage({ courseId, onNavigate }: WatchCoursePageProps) 
 
                     {module.lessons.map((lesson) => {
                       const globalIndex = allLessons.findIndex(l => l.id === lesson.id);
-                      const isActive = globalIndex === activeLesson;
+                      const isActive = globalIndex === safeLessonIndex;
                       const isCompleted = completedLessons.has(lesson.id);
 
                       return (

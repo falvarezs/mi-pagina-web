@@ -20,7 +20,7 @@ html, body {
   padding: 0;
   overflow-x: hidden;
   width: 100%;
-  max-width: 100vw;
+  max-width: 100%;
 }
 
 body {
@@ -273,6 +273,121 @@ input, textarea, select {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+}
+
+/* Tipografía navideña (etiqueta promocional de temporada) */
+.font-navidad {
+  font-family: 'Mountains of Christmas', 'Playfair Display', cursive;
+}
+
+/* ════════════════════════════════════════════════════════
+   ETIQUETA NAVIDEÑA DESTACADA (solo cursos de temporada)
+   ════════════════════════════════════════════════════════ */
+
+.badge-navidad {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 24px);
+  padding: 7px 15px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.95);
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(135deg, #7F1D1D 0%, #B91C1C 48%, #166534 100%);
+  background-color: #991B1B;
+  box-shadow:
+    0 8px 20px -6px rgba(127, 29, 29, 0.7),
+    0 0 0 3px rgba(20, 83, 45, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #FFFBEB;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  transform: rotate(-2deg);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  animation: badge-navidad-glow 3.4s ease-in-out infinite;
+}
+
+.badge-navidad__text {
+  position: relative;
+  z-index: 1;
+}
+
+.badge-navidad__star {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  color: #FDE68A;
+  animation: badge-navidad-twinkle 2.2s ease-in-out infinite;
+}
+
+/* Destello que recorre la etiqueta */
+.badge-navidad::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: -60%;
+  width: 38%;
+  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  transform: rotate(14deg);
+  animation: badge-navidad-shine 4.6s ease-in-out infinite;
+}
+
+@keyframes badge-navidad-glow {
+  0%, 100% {
+    box-shadow:
+      0 8px 20px -6px rgba(127, 29, 29, 0.7),
+      0 0 0 3px rgba(20, 83, 45, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 10px 26px -4px rgba(185, 28, 28, 0.85),
+      0 0 0 4px rgba(253, 230, 138, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+}
+
+@keyframes badge-navidad-shine {
+  0%, 55% {
+    left: -60%;
+  }
+  85%, 100% {
+    left: 125%;
+  }
+}
+
+@keyframes badge-navidad-twinkle {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 640px) {
+  .badge-navidad {
+    top: 10px;
+    left: 10px;
+    padding: 6px 12px 5px;
+    font-size: 16px;
+  }
+  .badge-navidad__star {
+    font-size: 11px;
+  }
 }
 
 /* Badge "Próximamente" */

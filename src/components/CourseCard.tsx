@@ -128,6 +128,18 @@ export function CourseCard({ course, onViewCourse, comingSoon = false, isActivat
               🍰
             </div>
           )}
+
+          {/* ══ ETIQUETA PROMOCIONAL (ej. Navidad) ══ */}
+          {course.promoBadge && (
+            <span
+              className="badge-navidad font-navidad"
+              aria-label={`${course.promoBadge} — oferta de temporada`}
+            >
+              <span className="badge-navidad__star" aria-hidden="true">❄</span>
+              <span className="badge-navidad__text">{course.promoBadge}</span>
+              <span className="badge-navidad__star" aria-hidden="true" style={{ animationDelay: '0.9s' }}>✦</span>
+            </span>
+          )}
         </button>
       ) : (
         /* Próximamente - no clickeable */

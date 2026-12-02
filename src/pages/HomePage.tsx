@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Testimonials } from '../components/Testimonials';
 import { AwardIcon, CheckCircleIcon } from '../components/Icons';
+import { courses } from '../data/courses';
 
 interface HomePageProps {
   onNavigate: (page: string, data?: any) => void;
@@ -15,6 +16,8 @@ const SOCIAL = {
   whatsapp: 'https://wa.me/584241055470',
   email: 'mailto:informacion.comeback@gmail.com',
 };
+
+const FOCUS_LIGHT = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B6B] focus-visible:ring-offset-2';
 
 // ═══════════════════════════════════════════════════════════════════
 // ESTILOS INLINE PARA TODOS LOS BOTONES (Safari iOS fix)
@@ -193,12 +196,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <CheckCircleIcon className="w-5 h-5 sm:w-6 sm:h-6 text-[#14B8A6]" />
                   </div>
                   <p className="text-sm sm:text-base lg:text-lg text-gray-700" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                    <span className="font-semibold">1,000–2,000 estudiantes</span> formados
+                    <span className="font-semibold">1,200 estudiantes</span> formados
                   </p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <div className="flex-shrink-0 mt-1">
-                    <CheckCircleIcon className="w-5 h-5 sm:w-6 sm:h-6 text-[#14B8A6]" />
+                    <CheckCircleIcon className="w-5 sm:w-6 sm:h-6 w-5 h-5 text-[#14B8A6]" />
                   </div>
                   <p className="text-sm sm:text-base lg:text-lg text-gray-700" style={{ fontFamily: "'Montserrat', sans-serif" }}>
                     Especialista en{' '}
@@ -208,27 +211,29 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
               </div>
 
-              {/* CTAs - CON ESTILOS INLINE PARA SAFARI */}
+              {/* CTAs */}
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <button
                   onClick={() => onNavigate('courses')}
                   style={primaryGradientButton}
+                  className={FOCUS_LIGHT}
                 >
                   <span>Ver Mis Cursos</span>
-                  <svg style={{ width: '20px', height: '20px' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg style={{ width: '20px', height: '20px' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </button>
                 <button
                   onClick={() => onNavigate('about')}
                   style={secondaryWhiteButton}
+                  className={FOCUS_LIGHT}
                 >
                   Conoce Mi Historia
                 </button>
               </div>
             </div>
 
-            {/* Right Column - IMAGEN CON BADGES */}
+            {/* Right Column - IMAGEN CON BADGES FLOTANTES */}
             <div className="order-1 lg:order-2">
               <div className="relative w-56 sm:w-80 md:w-96 lg:w-full max-w-md mx-auto aspect-square">
 
@@ -238,13 +243,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       <img
                         src="/yulia/pagina-principal.jpg"
                         alt="Chef Karolain Rondón"
+                        width={448}
+                        height={448}
+                        fetchPriority="high"
+                        decoding="async"
                         className="w-full h-full object-cover"
                         onError={() => handleImgError('hero')}
                       />
                     ) : (
-                      <div 
+                      <div
                         className="w-full h-full flex items-center justify-center text-7xl sm:text-9xl"
                         style={{ background: 'linear-gradient(135deg, #FF6B6B, #F59E0B)', backgroundColor: '#FF6B6B' }}
+                        aria-hidden="true"
                       >
                         👩‍🍳
                       </div>
@@ -252,11 +262,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                 </div>
 
-                <div className="absolute -top-6 -right-6 w-40 sm:w-56 lg:w-72 h-40 sm:h-56 lg:h-72 bg-gradient-to-br from-[#FF6B6B]/20 to-[#F59E0B]/20 rounded-full blur-3xl -z-10"></div>
-                <div className="absolute -bottom-6 -left-6 w-40 sm:w-56 lg:w-72 h-40 sm:h-56 lg:h-72 bg-gradient-to-br from-[#14B8A6]/20 to-[#0D9488]/20 rounded-full blur-3xl -z-10"></div>
+                <div className="absolute -top-6 -right-6 w-40 sm:w-56 lg:w-72 h-40 sm:h-56 lg:h-72 bg-gradient-to-br from-[#FF6B6B]/20 to-[#F59E0B]/20 rounded-full blur-3xl -z-10" aria-hidden="true"></div>
+                <div className="absolute -bottom-6 -left-6 w-40 sm:w-56 lg:w-72 h-40 sm:h-56 lg:h-72 bg-gradient-to-br from-[#14B8A6]/20 to-[#0D9488]/20 rounded-full blur-3xl -z-10" aria-hidden="true"></div>
 
                 {/* Badge 1: Chef Certificada */}
-                <div className="absolute top-[8%] -right-2 sm:right-2 lg:right-4 bg-white rounded-xl sm:rounded-2xl shadow-xl p-2 sm:p-3 lg:p-4 transform rotate-3 hover:rotate-0 transition-transform animate-float z-20">
+                <div className="absolute top-[8%] -right-2 sm:right-2 lg:right-4 bg-white rounded-xl sm:rounded-2xl shadow-xl p-2 sm:p-3 lg:p-4 transform rotate-3 hover:rotate-0 transition-transform animate-float-1 z-20">
                   <div className="flex items-center space-x-1 sm:space-x-2">
                     <AwardIcon className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-[#F59E0B]" />
                     <div>
@@ -267,26 +277,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Badge 2: Estudiantes */}
-                <div className="absolute bottom-[10%] -left-2 sm:left-2 lg:left-4 bg-white rounded-xl sm:rounded-2xl shadow-xl p-2 sm:p-3 lg:p-4 transform -rotate-3 hover:rotate-0 transition-transform animate-float-delayed z-20">
+                <div className="absolute bottom-[10%] -left-2 sm:left-2 lg:left-4 bg-white rounded-xl sm:rounded-2xl shadow-xl p-2 sm:p-3 lg:p-4 transform -rotate-3 hover:rotate-0 transition-transform animate-float-2 z-20">
                   <div className="flex items-center space-x-1 sm:space-x-2 lg:space-x-3">
-                    <div 
+                    <div
                       className="w-6 h-6 sm:w-9 sm:h-9 lg:w-12 lg:h-12 rounded-full flex items-center justify-center flex-shrink-0"
                       style={{ background: 'linear-gradient(135deg, #FF6B6B 0%, #F59E0B 100%)', backgroundColor: '#FF6B6B' }}
                     >
-                      <svg className="w-3 h-3 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-3 h-3 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                       </svg>
                     </div>
                     <div>
-                      <p className="text-xs sm:text-base lg:text-2xl font-bold text-gray-900 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>1,000+</p>
+                      <p className="text-xs sm:text-base lg:text-2xl font-bold text-gray-900 leading-tight" style={{ fontFamily: "'Playfair Display', serif" }}>1,200</p>
                       <p className="text-[8px] sm:text-[10px] lg:text-xs text-gray-500 uppercase tracking-wide" style={{ fontFamily: "'Montserrat', sans-serif" }}>Estudiantes</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Badge 3: 15 Años */}
-                <div 
-                  className="absolute top-[8%] -left-2 sm:left-2 lg:left-4 rounded-xl sm:rounded-2xl shadow-xl px-2 py-1 sm:px-3 sm:py-2 lg:px-5 lg:py-3 transform -rotate-6 hover:rotate-0 transition-transform animate-float-slow z-20"
+                <div
+                  className="absolute top-[8%] -left-2 sm:left-2 lg:left-4 rounded-xl sm:rounded-2xl shadow-xl px-2 py-1 sm:px-3 sm:py-2 lg:px-5 lg:py-3 transform -rotate-6 hover:rotate-0 transition-transform animate-float-3 z-20"
                   style={{ background: 'linear-gradient(135deg, #FF6B6B 0%, #F59E0B 100%)', backgroundColor: '#FF6B6B' }}
                 >
                   <div className="text-center text-white">
@@ -295,28 +305,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                 </div>
 
-                {/* Badge 4: Award Top Center */}
-                <div className="absolute -top-2 sm:-top-3 lg:-top-4 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl p-2 sm:p-3 lg:p-4 hover:scale-110 transition-transform animate-float z-20">
+                {/* Badge 4: Sello superior */}
+                <div className="absolute -top-2 sm:-top-3 lg:-top-4 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl p-2 sm:p-3 lg:p-4 hover:scale-110 transition-transform animate-float-4 z-20">
                   <AwardIcon className="w-4 h-4 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-[#F59E0B]" />
                 </div>
 
                 {/* Badge 5: 3 Cursos */}
-                <div 
-                  className="absolute bottom-[10%] -right-2 sm:right-2 lg:right-4 rounded-xl sm:rounded-2xl shadow-xl px-2 py-1 sm:px-3 sm:py-2 lg:px-5 lg:py-3 transform rotate-6 hover:rotate-0 transition-transform animate-float-delayed-2 z-20"
+                <div
+                  className="absolute bottom-[10%] -right-2 sm:right-2 lg:right-4 rounded-xl sm:rounded-2xl shadow-xl px-2 py-1 sm:px-3 sm:py-2 lg:px-5 lg:py-3 transform rotate-6 hover:rotate-0 transition-transform animate-float-5 z-20"
                   style={{ background: 'linear-gradient(135deg, #14B8A6 0%, #0D9488 100%)', backgroundColor: '#14B8A6' }}
                 >
                   <div className="text-white text-center">
-                    <p className="text-base sm:text-xl lg:text-3xl font-bold leading-none" style={{ fontFamily: "'Playfair Display', serif" }}>3</p>
+                    <p className="text-base sm:text-xl lg:text-3xl font-bold leading-none" style={{ fontFamily: "'Playfair Display', serif" }}>{courses.length}</p>
                     <p className="text-[7px] sm:text-[9px] lg:text-xs uppercase tracking-wider" style={{ fontFamily: "'Montserrat', sans-serif" }}>Cursos</p>
                   </div>
                 </div>
 
                 {/* Badge 6: 98% Satisfacción */}
-                <div className="absolute -bottom-2 sm:-bottom-3 lg:-bottom-4 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl px-3 py-1.5 sm:px-4 sm:py-2 lg:px-5 lg:py-3 hover:scale-110 transition-transform animate-float-slow z-20">
+                <div className="absolute -bottom-2 sm:-bottom-3 lg:-bottom-4 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl px-3 py-1.5 sm:px-4 sm:py-2 lg:px-5 lg:py-3 hover:scale-110 transition-transform animate-float-6 z-20">
                   <div className="text-center">
-                    <p 
-                      className="text-sm sm:text-lg lg:text-2xl font-bold leading-none" 
-                      style={{ 
+                    <p
+                      className="text-sm sm:text-lg lg:text-2xl font-bold leading-none"
+                      style={{
                         fontFamily: "'Playfair Display', serif",
                         background: 'linear-gradient(135deg, #FF6B6B 0%, #F59E0B 100%)',
                         WebkitBackgroundClip: 'text',
@@ -332,8 +342,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Badge 7: 100% Online */}
-                <div 
-                  className="hidden lg:block absolute right-0 top-1/2 translate-x-1/4 -translate-y-1/2 rounded-xl shadow-xl px-4 py-3 transform rotate-90 hover:rotate-0 transition-transform animate-float-delayed z-20"
+                <div
+                  className="hidden lg:block absolute right-0 top-1/2 translate-x-1/4 -translate-y-1/2 rounded-xl shadow-xl px-4 py-3 transform rotate-90 hover:rotate-0 transition-transform animate-float-7 z-20"
                   style={{ background: 'linear-gradient(135deg, #14B8A6 0%, #0D9488 100%)', backgroundColor: '#14B8A6' }}
                 >
                   <div className="text-white text-center">
@@ -342,7 +352,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Badge 8: 8 Años Pro */}
-                <div className="hidden lg:block absolute left-0 top-1/3 -translate-x-1/4 bg-white rounded-2xl shadow-xl px-4 py-3 transform -rotate-12 hover:rotate-0 transition-transform animate-float-slow z-20">
+                <div className="hidden lg:block absolute left-0 top-1/3 -translate-x-1/4 bg-white rounded-2xl shadow-xl px-4 py-3 transform -rotate-12 hover:rotate-0 transition-transform animate-float-8 z-20">
                   <div className="text-center">
                     <p className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>8</p>
                     <p className="text-xs text-gray-600 uppercase" style={{ fontFamily: "'Montserrat', sans-serif" }}>Años Pro</p>
@@ -376,27 +386,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
 
             {[
-              { 
-                img: 'brownies-saludables.jpg', 
-                key: 'spec1', 
-                title: 'Pastelería Saludable', 
-                desc: 'Descubre cómo crear postres irresistibles sin azúcar refinada. Aprende técnicas para hornear con ingredientes naturales y nutritivos.', 
+              {
+                img: 'brownies-saludables.jpg',
+                key: 'spec1',
+                title: 'Pastelería Saludable',
+                desc: 'Descubre cómo crear postres irresistibles sin azúcar refinada. Aprende técnicas para hornear con ingredientes naturales y nutritivos.',
                 color: '#FF6B6B',
                 emoji: '🍰'
               },
-              { 
-                img: 'cookies-newyork.jpg', 
-                key: 'spec2', 
-                title: 'Cookies Estilo New York', 
-                desc: 'Domina el arte de las cookies perfectas: crocantes por fuera, suaves por dentro. Técnicas profesionales de las mejores pastelerías.', 
+              {
+                img: 'cookies-newyork.jpg',
+                key: 'spec2',
+                title: 'Cookies Estilo New York',
+                desc: 'Domina el arte de las cookies perfectas: crocantes por fuera, suaves por dentro. Técnicas profesionales de las mejores pastelerías.',
                 color: '#F59E0B',
                 emoji: '🍪'
               },
-              { 
-                img: 'bombones.jpg', 
-                key: 'spec3', 
-                title: 'Arte en Bombones', 
-                desc: 'Conviértete en maestro chocolatero. Aprende temperado perfecto, rellenos premium y presentaciones dignas de chocolatería de lujo.', 
+              {
+                img: 'bombones.jpg',
+                key: 'spec3',
+                title: 'Arte en Bombones',
+                desc: 'Conviértete en maestro chocolatero. Aprende temperado perfecto, rellenos premium y presentaciones dignas de chocolatería de lujo.',
                 color: '#14B8A6',
                 emoji: '🍫',
                 extra: 'sm:col-span-2 lg:col-span-1'
@@ -406,20 +416,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 key={spec.key}
                 onClick={() => onNavigate('courses')}
                 style={courseCardButton}
-                className={`group bg-gradient-to-br from-white to-[#FEF3C7]/30 p-6 sm:p-8 rounded-3xl shadow-md hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-100 ${spec.extra || ''}`}
+                className={`group bg-gradient-to-br from-white to-[#FEF3C7]/30 p-6 sm:p-8 rounded-3xl shadow-md hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-100 ${FOCUS_LIGHT} ${spec.extra || ''}`}
               >
                 <div className="relative w-full h-40 rounded-2xl overflow-hidden mb-5 sm:mb-6 bg-gray-100">
                   {!imgErrors[spec.key] ? (
                     <img
                       src={`/yulia/${spec.img}`}
                       alt={spec.title}
+                      width={400}
+                      height={160}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform"
                       onError={() => handleImgError(spec.key)}
                     />
                   ) : (
-                    <div 
+                    <div
                       className="w-full h-full flex items-center justify-center text-6xl"
                       style={{ background: `linear-gradient(135deg, ${spec.color}33, ${spec.color}11)`, backgroundColor: `${spec.color}22` }}
+                      aria-hidden="true"
                     >
                       {spec.emoji}
                     </div>
@@ -431,12 +446,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-4" style={{ fontFamily: "'Montserrat', sans-serif" }}>
                   {spec.desc}
                 </p>
-                <div 
-                  className="flex items-center font-semibold group-hover:gap-2 transition-all" 
+                <div
+                  className="flex items-center font-semibold group-hover:gap-2 transition-all"
                   style={{ fontFamily: "'Montserrat', sans-serif", color: spec.color }}
                 >
                   <span>Ver curso</span>
-                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </div>
@@ -448,7 +463,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════
-          REDES SOCIALES (ENLACES CORREGIDOS)
+          REDES SOCIALES
       ═══════════════════════════════════════════════════════════════ */}
       <section className="py-12 sm:py-16 px-4 bg-[#F9FAFB]">
         <div className="max-w-6xl mx-auto">
@@ -469,11 +484,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               target="_blank"
               rel="noopener noreferrer"
               style={socialCardStyle}
-              className="bg-white rounded-2xl p-4 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100"
+              className={`bg-white rounded-2xl p-4 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100 ${FOCUS_LIGHT}`}
               aria-label="Síguenos en Instagram"
             >
               <div className="w-10 h-10 sm:w-12 sm:h-12 bg-pink-100 rounded-xl flex items-center justify-center mb-3 sm:mb-4">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-pink-600" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-pink-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                 </svg>
               </div>
@@ -487,11 +502,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               target="_blank"
               rel="noopener noreferrer"
               style={socialCardStyle}
-              className="bg-white rounded-2xl p-4 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100"
+              className={`bg-white rounded-2xl p-4 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100 ${FOCUS_LIGHT}`}
               aria-label="Síguenos en Facebook"
             >
               <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-3 sm:mb-4">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                 </svg>
               </div>
@@ -505,11 +520,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               target="_blank"
               rel="noopener noreferrer"
               style={socialCardStyle}
-              className="bg-white rounded-2xl p-4 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100"
+              className={`bg-white rounded-2xl p-4 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100 ${FOCUS_LIGHT}`}
               aria-label="Contáctanos por WhatsApp"
             >
               <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 rounded-xl flex items-center justify-center mb-3 sm:mb-4">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                 </svg>
               </div>
@@ -521,11 +536,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <a
               href={SOCIAL.email}
               style={socialCardStyle}
-              className="bg-white rounded-2xl p-4 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100"
+              className={`bg-white rounded-2xl p-4 sm:p-6 shadow-md hover:shadow-xl transition-all border border-gray-100 ${FOCUS_LIGHT}`}
               aria-label="Envíanos un correo"
             >
               <div className="w-10 h-10 sm:w-12 sm:h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-3 sm:mb-4">
-                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
@@ -554,32 +569,36 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <button
               onClick={() => onNavigate('courses')}
               style={linkButtonStyle}
-              className="hover:underline self-start lg:self-auto"
+              className={`hover:underline self-start lg:self-auto ${FOCUS_LIGHT}`}
             >
               Ver cursos →
             </button>
           </div>
-          
+
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             {['foto1.jpg', 'foto2.jpg', 'foto3.jpg'].map((photo, i) => {
               const errorKey = `exp1-${i}`;
               return (
-                <div 
-                  key={photo} 
+                <div
+                  key={photo}
                   className="group overflow-hidden rounded-2xl shadow-md bg-gray-100 aspect-[4/3]"
                 >
                   {!imgErrors[errorKey] ? (
                     <img
                       src={`/yulia/${photo}`}
                       alt="Taller de repostería con Karolain Rondón"
+                      width={400}
+                      height={300}
                       className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
+                      decoding="async"
                       onError={() => handleImgError(errorKey)}
                     />
                   ) : (
-                    <div 
+                    <div
                       className="w-full h-full flex items-center justify-center text-5xl"
                       style={{ background: 'linear-gradient(135deg, #FEF3C7, #FED7AA)', backgroundColor: '#FEF3C7' }}
+                      aria-hidden="true"
                     >
                       🎂
                     </div>
@@ -600,22 +619,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
             {['foto4.jpg', 'foto5.jpg', 'foto6.jpg'].map((photo, i) => {
               const errorKey = `exp2-${i}`;
               return (
-                <div 
-                  key={photo} 
+                <div
+                  key={photo}
                   className="group overflow-hidden rounded-2xl shadow-md bg-white aspect-[4/3]"
                 >
                   {!imgErrors[errorKey] ? (
                     <img
                       src={`/yulia/${photo}`}
                       alt="Momentos reales de los cursos de Karolain Rondón"
+                      width={400}
+                      height={300}
                       className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
+                      decoding="async"
                       onError={() => handleImgError(errorKey)}
                     />
                   ) : (
-                    <div 
+                    <div
                       className="w-full h-full flex items-center justify-center text-5xl"
                       style={{ background: 'linear-gradient(135deg, #FEF3C7, #FED7AA)', backgroundColor: '#FEF3C7' }}
+                      aria-hidden="true"
                     >
                       🧁
                     </div>
@@ -635,11 +658,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* ═══════════════════════════════════════════════════════════════
           CTA FINAL
       ═══════════════════════════════════════════════════════════════ */}
-      <section 
+      <section
         className="py-12 sm:py-16 lg:py-20 px-4 text-white relative overflow-hidden"
         style={{ background: 'linear-gradient(135deg, #FF6B6B 0%, #F59E0B 50%, #FF6B6B 100%)', backgroundColor: '#FF6B6B' }}
       >
-        <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0 opacity-10" aria-hidden="true">
           <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
         </div>
@@ -660,9 +683,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <button
             onClick={() => onNavigate('courses')}
             style={ctaWhiteButton}
+            className={FOCUS_LIGHT}
           >
             <span>Explorar Todos los Cursos</span>
-            <svg style={{ width: '24px', height: '24px' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg style={{ width: '24px', height: '24px' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </button>

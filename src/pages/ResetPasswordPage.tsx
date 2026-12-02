@@ -113,7 +113,7 @@ const traducirError = (mensaje: string): string => {
   return `❌ Ocurrió un error: ${mensaje}`;
 };
 
-export function ResetPasswordPage({ onNavigate }: ResetPasswordPageProps) {
+export function ResetPasswordPage(_props: ResetPasswordPageProps) {
   const [password, setPassword]               = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword]       = useState(false);
