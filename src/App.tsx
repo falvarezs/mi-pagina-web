@@ -59,6 +59,38 @@ export function App() {
       return;
     }
 
+    // ── Confirmación de correo: Supabase regresa con #access_token&type=signup
+    const confirmEmailFromUrl = async (): Promise<boolean> => {
+      const hash = window.location.hash;
+      if (!hash || !hash.includes('type=signup') || !hash.includes('access_token')) {
+        return false;
+      }
+
+      const params = new URLSearchParams(hash.substring(1));
+      const accessToken = params.get('access_token');
+      const refreshToken = params.get('refresh_token');
+
+      if (!accessToken || !refreshToken) return false;
+
+      const { data, error } = await supabase.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+      });
+
+      // Limpiar el token de la barra de direcciones
+      window.history.replaceState(null, '', window.location.pathname);
+
+      if (error || !data.session) {
+        console.warn('No se pudo confirmar el correo automáticamente:', error?.message);
+        return false;
+      }
+
+      setIsLoggedIn(true);
+      setUserEmail(data.session.user.email ?? '');
+      setCurrentPage('dashboard');
+      return true;
+    };
+
     // ── Cargar sesión existente (solo si NO es recovery) ──────────
     const loadSession = async () => {
       try {
@@ -74,7 +106,13 @@ export function App() {
       }
     };
 
-    loadSession();
+    confirmEmailFromUrl().then(confirmed => {
+      if (confirmed) {
+        setAuthLoading(false);
+        return;
+      }
+      loadSession();
+    });
 
     // ── Escuchar cambios futuros de sesión ──────────────────────
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
