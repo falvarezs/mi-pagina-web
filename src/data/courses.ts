@@ -65,9 +65,9 @@ export const courses: Course[] = [
     ],
     includes: [
       '13 videos paso a paso del proceso completo',
-      'Recetario descargable en PDF',
-      'Lista de ingredientes y proveedores',
+      'Recetario completo enviado a tu correo',
       'Guía de tiempos de fermentación',
+      'Asesoría por un mes vía WhatsApp',
       'Acceso de por vida al contenido'
     ],
     modules: [
