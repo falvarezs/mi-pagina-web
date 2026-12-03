@@ -416,12 +416,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             {[
               {
-                img: 'panettone-navideno.jpg',
+                img: 'panettone-navideno-2026.jpg',
                 key: 'spec0',
                 title: 'Panadería Dulce Navideña',
                 desc: 'Capuchones, panettone artesanal y torta negra express: toda la dulzura de la Navidad, con glaseados, rellenos y decorado profesional.',
                 color: '#DC2626',
-                emoji: '🎄'
+                emoji: '🎄',
+                badge: 'Solo por Navidad'
               },
               {
                 img: 'brownies-saludables.jpg',
@@ -429,7 +430,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 title: 'Pastelería Saludable',
                 desc: 'Descubre cómo crear postres irresistibles sin azúcar refinada. Aprende técnicas para hornear con ingredientes naturales y nutritivos.',
                 color: '#FF6B6B',
-                emoji: '🍰'
+                emoji: '🍰',
+                badge: ''
               },
               {
                 img: 'cookies-newyork.jpg',
@@ -437,7 +439,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 title: 'Cookies Estilo New York',
                 desc: 'Domina el arte de las cookies perfectas: crocantes por fuera, suaves por dentro. Técnicas profesionales de las mejores pastelerías.',
                 color: '#F59E0B',
-                emoji: '🍪'
+                emoji: '🍪',
+                badge: ''
               },
               {
                 img: 'bombones.jpg',
@@ -445,7 +448,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 title: 'Arte en Bombones',
                 desc: 'Conviértete en maestro chocolatero. Aprende temperado perfecto, rellenos premium y presentaciones dignas de chocolatería de lujo.',
                 color: '#14B8A6',
-                emoji: '🍫'
+                emoji: '🍫',
+                badge: ''
               },
             ].map((spec) => (
               <button
@@ -474,6 +478,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     >
                       {spec.emoji}
                     </div>
+                  )}
+
+                  {/* Etiqueta de temporada (misma que en las tarjetas de cursos) */}
+                  {spec.badge && (
+                    <span
+                      className="badge-navidad font-navidad"
+                      aria-label={`${spec.badge} — oferta de temporada`}
+                    >
+                      <span className="badge-navidad__star" aria-hidden="true">❄</span>
+                      <span className="badge-navidad__text">{spec.badge}</span>
+                      <span className="badge-navidad__star" aria-hidden="true" style={{ animationDelay: '0.9s' }}>✦</span>
+                    </span>
                   )}
                 </div>
                 <h3 className="font-bold text-xl sm:text-2xl mb-3 text-gray-900" style={{ fontFamily: "'Playfair Display', serif" }}>
