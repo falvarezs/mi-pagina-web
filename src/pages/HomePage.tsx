@@ -416,7 +416,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             {[
               {
-                img: 'panettone-navideno-2026.jpg',
+                img: 'panettone-navideno.jpg',
                 key: 'spec0',
                 title: 'Panadería Dulce Navideña',
                 desc: 'Capuchones, panettone artesanal y torta negra express: toda la dulzura de la Navidad, con glaseados, rellenos y decorado profesional.',

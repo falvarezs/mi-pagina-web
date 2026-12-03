@@ -51,7 +51,7 @@ export const courses: Course[] = [
     studentsCount: 0,
     rating: 5.0,
     reviewsCount: 0,
-    thumbnail: '/yulia/panettone-navideno-2026.jpg',
+    thumbnail: '/yulia/panettone-navideno.jpg',
     trailerUrl: 'https://www.youtube.com/embed/AUAluBiLzTM',
     featured: true,
     promoBadge: 'Solo por Navidad',
