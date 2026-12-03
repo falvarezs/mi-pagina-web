@@ -306,7 +306,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Badge 4: Sello superior */}
-                <div className="hidden sm:block absolute -top-2 sm:-top-3 lg:-top-4 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl p-2 sm:p-3 lg:p-4 hover:scale-110 transition-transform animate-float-4 z-20">
+                <div className="hidden sm:block absolute -top-2 sm:-top-3 lg:-top-6 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl p-2 sm:p-3 lg:p-4 hover:scale-110 transition-transform animate-float-4 z-20">
                   <AwardIcon className="w-4 h-4 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-[#F59E0B]" />
                 </div>
 
@@ -322,7 +322,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Badge 6: 98% Satisfacción */}
-                <div className="hidden sm:block absolute -bottom-2 sm:-bottom-3 lg:-bottom-4 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl px-3 py-1.5 sm:px-4 sm:py-2 lg:px-5 lg:py-3 hover:scale-110 transition-transform animate-float-6 z-20">
+                <div className="hidden sm:block absolute -bottom-2 sm:-bottom-3 lg:-bottom-7 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl px-3 py-1.5 sm:px-4 sm:py-2 lg:px-5 lg:py-3 hover:scale-110 transition-transform animate-float-6 z-20">
                   <div className="text-center">
                     <p
                       className="text-sm sm:text-lg lg:text-2xl font-bold leading-none"
