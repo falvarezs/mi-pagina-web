@@ -383,9 +383,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
 
             {[
+              {
+                img: 'panettone-navideno.jpg',
+                key: 'spec0',
+                title: 'Panadería Dulce Navideña',
+                desc: 'Capuchones, panettone artesanal y torta negra express: toda la dulzura de la Navidad, con glaseados, rellenos y decorado profesional.',
+                color: '#DC2626',
+                emoji: '🎄'
+              },
               {
                 img: 'brownies-saludables.jpg',
                 key: 'spec1',
@@ -408,15 +416,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 title: 'Arte en Bombones',
                 desc: 'Conviértete en maestro chocolatero. Aprende temperado perfecto, rellenos premium y presentaciones dignas de chocolatería de lujo.',
                 color: '#14B8A6',
-                emoji: '🍫',
-                extra: 'sm:col-span-2 lg:col-span-1'
+                emoji: '🍫'
               },
             ].map((spec) => (
               <button
                 key={spec.key}
                 onClick={() => onNavigate('courses')}
                 style={courseCardButton}
-                className={`group bg-gradient-to-br from-white to-[#FEF3C7]/30 p-6 sm:p-8 rounded-3xl shadow-md hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-100 ${FOCUS_LIGHT} ${spec.extra || ''}`}
+                className={`group bg-gradient-to-br from-white to-[#FEF3C7]/30 p-6 sm:p-8 rounded-3xl shadow-md hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-100 ${FOCUS_LIGHT}`}
               >
                 <div className="relative w-full h-40 rounded-2xl overflow-hidden mb-5 sm:mb-6 bg-gray-100">
                   {!imgErrors[spec.key] ? (

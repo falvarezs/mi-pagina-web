@@ -78,7 +78,11 @@ export function App() {
       });
 
       // Limpiar el token de la barra de direcciones
-      window.history.replaceState(null, '', window.location.pathname);
+      window.history.replaceState(
+        { __chef: true, page: 'dashboard', data: {} },
+        '',
+        window.location.pathname
+      );
 
       if (error || !data.session) {
         console.warn('No se pudo confirmar el correo automáticamente:', error?.message);
@@ -170,10 +174,48 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // ── Botón atrás / adelante del navegador ─────────────────────────
+  // Cada página del sitio queda como una entrada del historial, así el
+  // botón atrás vuelve a la página anterior del sitio y no fuera de él.
+  useEffect(() => {
+    window.history.replaceState({ __chef: true, page: currentPage, data: pageData }, '');
+
+    const handlePopState = (event: PopStateEvent) => {
+      const state = event.state as { __chef?: boolean; page?: Page; data?: PageData } | null;
+      if (state?.__chef && state.page) {
+        setCurrentPage(state.page);
+        setPageData(state.data ?? {});
+      } else {
+        setCurrentPage('home');
+        setPageData({});
+      }
+      window.scrollTo({ top: 0 });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // ── Navegación ────────────────────────────────────────────────────
   const navigate = (page: string, data?: any) => {
-    setCurrentPage(page as Page);
-    if (data) setPageData(data);
+    const nextPage = page as Page;
+    const nextData = data ?? {};
+    const current = window.history.state as
+      | { __chef?: boolean; page?: Page; data?: PageData }
+      | null;
+
+    const isSamePage =
+      current?.__chef === true &&
+      current.page === nextPage &&
+      JSON.stringify(current.data ?? {}) === JSON.stringify(nextData);
+
+    if (!isSamePage) {
+      window.history.pushState({ __chef: true, page: nextPage, data: nextData }, '');
+    }
+
+    setCurrentPage(nextPage);
+    setPageData(nextData);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
