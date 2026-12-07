@@ -177,6 +177,19 @@ const getPurchaseStatus = (status: PurchaseStatus | null): PurchaseStatus => {
 
 const normalizeEmail = (value: string) => value.trim().toLowerCase();
 
+/** Traduce los errores de la base de datos a algo accionable. */
+const explainDbError = (message: string): string => {
+  if (/course_id_fkey/i.test(message)) {
+    return 'El curso no existe en el catálogo de la base de datos (restricción purchases_course_id_fkey). Ejecuta el script supabase-fix-curso-fk.sql en Supabase y vuelve a intentarlo.';
+  }
+
+  if (/row-level security|permission denied/i.test(message)) {
+    return 'La base de datos rechazó el cambio por permisos (RLS). Ejecuta supabase-admin-acceso.sql y vuelve a iniciar sesión con la cuenta administradora.';
+  }
+
+  return message;
+};
+
 /**
  * Comprueba que la sesión abierta es la del administrador.
  * Las políticas RLS solo dejan escribir en `purchases` a ese email, así que
@@ -366,7 +379,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
           at: new Date(),
           action: `${actionLabel} #${purchaseId}`,
           ok: false,
-          detail: updateError.message,
+          detail: explainDbError(updateError.message),
         });
         return;
       }
@@ -541,7 +554,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       setSelectedStatus('approved');
       await loadPurchases();
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Error inesperado';
+      const message = explainDbError(err instanceof Error ? err.message : 'Error inesperado');
       setManualError(message);
       setLastActivation({
         at: new Date(),
