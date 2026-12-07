@@ -277,7 +277,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         .order('created_at', { ascending: false });
 
       if (fetchError) {
-        setError('No pudimos cargar las compras: ' + fetchError.message);
+        setError(explainDbError('No pudimos cargar las compras: ' + fetchError.message));
         setPurchases([]);
         setProfilesById({});
         return;
@@ -374,7 +374,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         .select('id');
 
       if (updateError) {
-        setError('No pudimos actualizar el estado: ' + updateError.message);
+        setError(explainDbError('No pudimos actualizar el estado: ' + updateError.message));
         setLastActivation({
           at: new Date(),
           action: `${actionLabel} #${purchaseId}`,
@@ -410,7 +410,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         at: new Date(),
         action: 'Cambiar estado de compra',
         ok: false,
-        detail: err instanceof Error ? err.message : 'Error inesperado',
+        detail: explainDbError(err instanceof Error ? err.message : 'Error inesperado'),
       });
     } finally {
       setUpdating(null);
@@ -460,7 +460,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         .maybeSingle();
 
       if (profileError) {
-        throw new Error('Error al buscar el perfil: ' + profileError.message);
+        throw new Error(explainDbError('Error al buscar el perfil: ' + profileError.message));
       }
 
       if (!profile) {
@@ -478,7 +478,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         .limit(1);
 
       if (existingError) {
-        throw new Error('Error revisando compras anteriores: ' + existingError.message);
+        throw new Error(explainDbError('Error revisando compras anteriores: ' + existingError.message));
       }
 
       const existing = existingRows?.[0];
@@ -512,7 +512,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
           .select('id');
 
         if (updateError) {
-          throw new Error('Error al activar el acceso: ' + updateError.message);
+          throw new Error(explainDbError('Error al activar el acceso: ' + updateError.message));
         }
 
         if (!updatedRows || updatedRows.length === 0) {
@@ -527,7 +527,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
           .select('id');
 
         if (insertError) {
-          throw new Error('Error al registrar: ' + insertError.message);
+          throw new Error(explainDbError('Error al registrar: ' + insertError.message));
         }
 
         if (!insertedRows || insertedRows.length === 0) {
