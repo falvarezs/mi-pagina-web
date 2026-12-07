@@ -235,7 +235,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             {/* Right Column - IMAGEN CON BADGES FLOTANTES */}
             <div className="order-1 lg:order-2">
-              <div className="relative w-56 sm:w-80 md:w-96 lg:w-full max-w-md mx-auto aspect-square">
+              <div className="relative w-[17rem] sm:w-80 md:w-96 lg:w-full max-w-md mx-auto aspect-square">
 
                 <div className="absolute inset-0 z-10">
                   <div className="w-full h-full rounded-full overflow-hidden shadow-2xl ring-4 sm:ring-8 ring-white/50 ring-offset-4 sm:ring-offset-8 ring-offset-[#FEF3C7]/20 bg-gray-100">
@@ -266,7 +266,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <div className="absolute -bottom-6 -left-6 w-40 sm:w-56 lg:w-72 h-40 sm:h-56 lg:h-72 bg-gradient-to-br from-[#14B8A6]/20 to-[#0D9488]/20 rounded-full blur-3xl -z-10" aria-hidden="true"></div>
 
                 {/* Badge 1: Chef Certificada */}
-                <div className="hidden sm:block absolute top-[8%] -right-2 sm:right-2 lg:right-4 bg-white rounded-xl sm:rounded-2xl shadow-xl p-2 sm:p-3 lg:p-4 transform rotate-3 hover:rotate-0 transition-transform animate-float-1 z-20">
+                <div className="hidden sm:block absolute top-[8%] sm:top-[10%] lg:top-[12%] -right-2 sm:right-2 lg:right-4 bg-white rounded-xl sm:rounded-2xl shadow-xl p-2 sm:p-3 lg:p-4 transform rotate-3 hover:rotate-0 transition-transform animate-float-1 z-20">
                   <div className="flex items-center space-x-1 sm:space-x-2">
                     <AwardIcon className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-[#F59E0B]" />
                     <div>
@@ -277,7 +277,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Badge 2: Estudiantes */}
-                <div className="hidden sm:block absolute bottom-[10%] -left-2 sm:left-2 lg:left-4 bg-white rounded-xl sm:rounded-2xl shadow-xl p-2 sm:p-3 lg:p-4 transform -rotate-3 hover:rotate-0 transition-transform animate-float-2 z-20">
+                <div className="absolute bottom-[10%] -left-2 sm:left-2 lg:left-4 bg-white rounded-xl sm:rounded-2xl shadow-xl p-2 sm:p-3 lg:p-4 transform -rotate-3 hover:rotate-0 transition-transform animate-float-2 z-20">
                   <div className="flex items-center space-x-1 sm:space-x-2 lg:space-x-3">
                     <div
                       className="w-6 h-6 sm:w-9 sm:h-9 lg:w-12 lg:h-12 rounded-full flex items-center justify-center flex-shrink-0"
@@ -296,7 +296,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
                 {/* Badge 3: 15 Años */}
                 <div
-                  className="hidden sm:block absolute top-[8%] -left-2 sm:left-2 lg:left-4 rounded-xl sm:rounded-2xl shadow-xl px-2 py-1 sm:px-3 sm:py-2 lg:px-5 lg:py-3 transform -rotate-6 hover:rotate-0 transition-transform animate-float-3 z-20"
+                  className="absolute top-[8%] -left-2 sm:left-2 lg:left-4 rounded-xl sm:rounded-2xl shadow-xl px-2 py-1 sm:px-3 sm:py-2 lg:px-5 lg:py-3 transform -rotate-6 hover:rotate-0 transition-transform animate-float-3 z-20"
                   style={{ background: 'linear-gradient(135deg, #FF6B6B 0%, #F59E0B 100%)', backgroundColor: '#FF6B6B' }}
                 >
                   <div className="text-center text-white">
@@ -306,13 +306,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Badge 4: Sello superior */}
-                <div className="hidden sm:block absolute -top-2 sm:-top-3 lg:-top-6 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl p-2 sm:p-3 lg:p-4 hover:scale-110 transition-transform animate-float-4 z-20">
+                <div className="absolute -top-2 sm:-top-3 lg:-top-6 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-xl p-2 sm:p-3 lg:p-4 hover:scale-110 transition-transform animate-float-4 z-20">
                   <AwardIcon className="w-4 h-4 sm:w-6 sm:h-6 lg:w-8 lg:h-8 text-[#F59E0B]" />
                 </div>
 
                 {/* Badge 5: 3 Cursos */}
                 <div
-                  className="hidden sm:block absolute bottom-[10%] -right-2 sm:right-2 lg:right-4 rounded-xl sm:rounded-2xl shadow-xl px-2 py-1 sm:px-3 sm:py-2 lg:px-5 lg:py-3 transform rotate-6 hover:rotate-0 transition-transform animate-float-5 z-20"
+                  className="absolute bottom-[10%] -right-2 sm:right-2 lg:right-4 rounded-xl sm:rounded-2xl shadow-xl px-2 py-1 sm:px-3 sm:py-2 lg:px-5 lg:py-3 transform rotate-6 hover:rotate-0 transition-transform animate-float-5 z-20"
                   style={{ background: 'linear-gradient(135deg, #14B8A6 0%, #0D9488 100%)', backgroundColor: '#14B8A6' }}
                 >
                   <div className="text-white text-center">
@@ -359,35 +359,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
                 </div>
 
-              </div>
-
-              {/* Móvil: alrededor de una foto pequeña los badges no caben y se
-                  pisaban entre sí; aquí se muestran como rejilla limpia */}
-              <div className="sm:hidden mt-6 grid grid-cols-2 gap-3">
-                {[
-                  { value: '1,200', label: 'Estudiantes' },
-                  { value: '15', label: 'Años' },
-                  { value: String(courses.length), label: 'Cursos' },
-                  { value: '98%', label: 'Satisfacción' },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="bg-white rounded-2xl shadow-md border border-gray-100 px-3 py-3 text-center"
-                  >
-                    <p
-                      className="text-xl font-bold text-gray-900 leading-none"
-                      style={{ fontFamily: "'Playfair Display', serif" }}
-                    >
-                      {item.value}
-                    </p>
-                    <p
-                      className="mt-1 text-[10px] text-gray-500 uppercase tracking-wide"
-                      style={{ fontFamily: "'Montserrat', sans-serif" }}
-                    >
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
               </div>
             </div>
 

@@ -184,19 +184,18 @@ input, textarea, select {
 .animate-float-7 { animation: floatY 5.2s ease-in-out infinite; animation-delay: 2s; }
 .animate-float-8 { animation: floatY 4s   ease-in-out infinite; animation-delay: 1.8s; }
 
-/* En móvil los badges no flotan (se muestran como rejilla debajo de la foto) */
-@media (max-width: 639px) {
-  [class*="animate-float"] {
-    animation: none !important;
-  }
-}
-
+/*
+  OJO: no desactivar aquí las animaciones en móvil ni con
+  "prefers-reduced-motion": esa regla congelaba los badges también en
+  ordenadores que tienen las animaciones del sistema desactivadas.
+*/
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
     scroll-behavior: auto !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
   }
 }
 
