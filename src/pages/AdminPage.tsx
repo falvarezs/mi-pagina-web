@@ -233,6 +233,15 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
   const [manualError, setManualError] = useState('');
   const [manualSuccess, setManualSuccess] = useState('');
 
+  // Diagnóstico: email de la sesión actual y resultado del último intento
+  const [sessionEmail, setSessionEmail] = useState<string | null>(null);
+  const [lastActivation, setLastActivation] = useState<{
+    at: Date;
+    action: string;
+    ok: boolean;
+    detail: string;
+  } | null>(null);
+
   const filtered = useMemo(
     () => purchases.filter((p) => getPurchaseStatus(p.status) === selectedStatus),
     [purchases, selectedStatus]
@@ -311,6 +320,15 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     loadPurchases();
   }, []);
 
+  const refreshSessionInfo = async () => {
+    const { data } = await supabase.auth.getSession();
+    setSessionEmail(data.session?.user.email ?? '');
+  };
+
+  useEffect(() => {
+    refreshSessionInfo();
+  }, []);
+
   const updateStatus = async (purchaseId: number, status: PurchaseStatus) => {
     if (updating !== null) return;
 
@@ -319,9 +337,17 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     setSuccessMessage('');
 
     try {
+      const actionLabel = status === 'approved' ? 'Aprobar compra' : 'Rechazar compra';
+
       const sessionError = await checkAdminSession();
       if (sessionError) {
         setError(sessionError);
+        setLastActivation({
+          at: new Date(),
+          action: `${actionLabel} #${purchaseId}`,
+          ok: false,
+          detail: sessionError,
+        });
         return;
       }
 
@@ -336,15 +362,29 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
 
       if (updateError) {
         setError('No pudimos actualizar el estado: ' + updateError.message);
+        setLastActivation({
+          at: new Date(),
+          action: `${actionLabel} #${purchaseId}`,
+          ok: false,
+          detail: updateError.message,
+        });
         return;
       }
 
       if (!updatedRows || updatedRows.length === 0) {
-        setError(
-          'La base de datos no confirmó el cambio: el registro no existe o la cuenta no tiene permiso de administrador. Cierra sesión, entra de nuevo y vuelve a intentarlo.'
-        );
+        const detail =
+          'La base de datos no confirmó el cambio: el registro no existe o la cuenta no tiene permiso de administrador.';
+        setError(detail + ' Cierra sesión, entra de nuevo y vuelve a intentarlo.');
+        setLastActivation({ at: new Date(), action: `${actionLabel} #${purchaseId}`, ok: false, detail });
         return;
       }
+
+      setLastActivation({
+        at: new Date(),
+        action: `${actionLabel} #${purchaseId}`,
+        ok: true,
+        detail: `Confirmado por la base de datos (${updatedRows.length} fila actualizada)`,
+      });
 
       const action = status === 'approved' ? 'aprobado' : 'rechazado';
       setSuccessMessage(`✅ Pago ${action} correctamente`);
@@ -353,6 +393,12 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     } catch (err) {
       console.error('Error actualizando estado:', err);
       setError('No pudimos actualizar el estado. Intenta de nuevo.');
+      setLastActivation({
+        at: new Date(),
+        action: 'Cambiar estado de compra',
+        ok: false,
+        detail: err instanceof Error ? err.message : 'Error inesperado',
+      });
     } finally {
       setUpdating(null);
     }
@@ -479,6 +525,12 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       }
 
       setManualSuccess(`✅ ¡Listo! ${profile.full_name || email} ahora tiene acceso a "${selectedCourse.title}"`);
+      setLastActivation({
+        at: new Date(),
+        action: `Activar acceso: ${selectedCourse.title}`,
+        ok: true,
+        detail: `${email} · ${existing ? 'compra actualizada' : 'compra creada'} y confirmada por la base de datos`,
+      });
       setManualForm({
         email: '',
         courseId: '1',
@@ -489,7 +541,14 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       setSelectedStatus('approved');
       await loadPurchases();
     } catch (err) {
-      setManualError(err instanceof Error ? err.message : 'Error inesperado');
+      const message = err instanceof Error ? err.message : 'Error inesperado';
+      setManualError(message);
+      setLastActivation({
+        at: new Date(),
+        action: 'Activar acceso (registro manual)',
+        ok: false,
+        detail: message,
+      });
     } finally {
       setManualLoading(false);
     }
@@ -540,6 +599,74 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       </div>
 
       <div className="max-w-6xl mx-auto w-full px-4 py-6 sm:py-10 space-y-6 sm:space-y-8">
+
+        {/* SECCIÓN: Diagnóstico de la sesión y de la última activación */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wide">
+              🩺 Diagnóstico
+            </h2>
+            <button
+              type="button"
+              onClick={refreshSessionInfo}
+              className="text-xs font-semibold text-gray-500 hover:text-gray-800 underline"
+            >
+              Actualizar
+            </button>
+          </div>
+
+          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div className="min-w-0">
+              <dt className="text-xs text-gray-500 uppercase tracking-wide">Email de la sesión</dt>
+              <dd className="font-semibold text-gray-800 break-all">
+                {sessionEmail === null ? 'Comprobando…' : sessionEmail || 'Sin sesión activa'}
+              </dd>
+            </div>
+
+            <div className="min-w-0">
+              <dt className="text-xs text-gray-500 uppercase tracking-wide">¿Cuenta administradora?</dt>
+              <dd
+                className={`font-semibold ${
+                  sessionEmail === null
+                    ? 'text-gray-400'
+                    : isAdminEmail(sessionEmail)
+                      ? 'text-emerald-600'
+                      : 'text-rose-600'
+                }`}
+              >
+                {sessionEmail === null
+                  ? 'Comprobando…'
+                  : isAdminEmail(sessionEmail)
+                    ? '✅ Sí'
+                    : '❌ No'}
+              </dd>
+            </div>
+
+            <div className="min-w-0">
+              <dt className="text-xs text-gray-500 uppercase tracking-wide">Última activación</dt>
+              <dd className="font-semibold text-gray-800">
+                {lastActivation ? (
+                  <>
+                    <span className={lastActivation.ok ? 'text-emerald-600' : 'text-rose-600'}>
+                      {lastActivation.ok ? '✅' : '❌'} {lastActivation.action}
+                    </span>
+                    <span className="block text-xs font-normal text-gray-500 break-words">
+                      {lastActivation.at.toLocaleTimeString('es-ES')} · {lastActivation.detail}
+                    </span>
+                  </>
+                ) : (
+                  <span className="font-normal text-gray-400">Sin intentos todavía</span>
+                )}
+              </dd>
+            </div>
+          </dl>
+
+          {sessionEmail !== null && (
+            <p className="mt-3 text-xs text-gray-500 break-words">
+              Cuenta administradora esperada: <strong>{ADMIN_EMAIL}</strong>
+            </p>
+          )}
+        </div>
 
         {/* SECCIÓN: Registrar pago manual */}
         <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
