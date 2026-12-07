@@ -12,6 +12,7 @@ import { AdminPage } from './pages/AdminPage';
 import { WatchCoursePage } from './pages/WatchCoursePage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { supabase } from './lib/supabaseClient';
+import { isAdminEmail } from './lib/admin';
 
 type Page =
   | 'home' | 'courses' | 'course' | 'checkout'
@@ -23,8 +24,6 @@ interface PageData {
   slug?: string;
   courseId?: string;
 }
-
-const ADMIN_EMAIL = 'informacion.comeback@gmail.com';
 
 // ═══════════════════════════════════════════════════════════════════
 // DETECTAR SI ES RECUPERACIÓN ANTES DE QUE REACT RENDERICE
@@ -48,7 +47,7 @@ export function App() {
   // Bandera de recuperación (se mantiene durante todo el flujo)
   const [isPasswordRecovery] = useState(isRecoveryURL());
 
-  const isAdmin = userEmail === ADMIN_EMAIL;
+  const isAdmin = isAdminEmail(userEmail);
 
   useEffect(() => {
     // Si estamos en flujo de recuperación, NO cargar sesión normal

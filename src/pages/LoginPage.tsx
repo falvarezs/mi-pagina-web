@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
+import { isAdminEmail } from '../lib/admin';
 
 interface LoginPageProps {
   onLogin: (email: string) => void;
@@ -134,7 +135,7 @@ export function LoginPage({ onLogin, onNavigate }: LoginPageProps) {
         onLogin(data.user.email ?? '');
 
         setTimeout(() => {
-          if (data.user!.email === 'informacion.comeback@gmail.com') {
+          if (isAdminEmail(data.user!.email)) {
             onNavigate('admin');
           } else {
             onNavigate('dashboard');

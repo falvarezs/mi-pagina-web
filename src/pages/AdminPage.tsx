@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { courses } from '../data/courses';
+import { ADMIN_EMAIL, isAdminEmail } from '../lib/admin';
 
 const courseTitleById = courses.reduce<Record<number, string>>((acc, course) => {
   acc[course.id] = course.title;
@@ -176,6 +177,26 @@ const getPurchaseStatus = (status: PurchaseStatus | null): PurchaseStatus => {
 
 const normalizeEmail = (value: string) => value.trim().toLowerCase();
 
+/**
+ * Comprueba que la sesión abierta es la del administrador.
+ * Las políticas RLS solo dejan escribir en `purchases` a ese email, así que
+ * si la sesión no coincide la operación no cambia nada: mejor avisar claro.
+ */
+const checkAdminSession = async (): Promise<string | null> => {
+  const { data } = await supabase.auth.getSession();
+  const session = data.session;
+
+  if (!session) {
+    return 'No hay sesión activa. Vuelve a iniciar sesión con la cuenta administradora.';
+  }
+
+  if (!isAdminEmail(session.user.email)) {
+    return `La sesión abierta es ${session.user.email ?? 'desconocida'} y la cuenta administradora es ${ADMIN_EMAIL}. Cierra sesión y entra con esa cuenta.`;
+  }
+
+  return null;
+};
+
 const isValidExternalUrl = (url: string | null): boolean => {
   if (!url) return false;
   return /^https?:\/\//i.test(url.trim());
@@ -298,13 +319,30 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     setSuccessMessage('');
 
     try {
-      const { error: updateError } = await supabase
+      const sessionError = await checkAdminSession();
+      if (sessionError) {
+        setError(sessionError);
+        return;
+      }
+
+      // select('id') es la clave: así sabemos si la fila cambió de verdad.
+      // Sin esto, RLS puede bloquear el update sin devolver error y el panel
+      // mostraría "aprobado" sin haber activado nada.
+      const { data: updatedRows, error: updateError } = await supabase
         .from('purchases')
         .update({ status })
-        .eq('id', purchaseId);
+        .eq('id', purchaseId)
+        .select('id');
 
       if (updateError) {
         setError('No pudimos actualizar el estado: ' + updateError.message);
+        return;
+      }
+
+      if (!updatedRows || updatedRows.length === 0) {
+        setError(
+          'La base de datos no confirmó el cambio: el registro no existe o la cuenta no tiene permiso de administrador. Cierra sesión, entra de nuevo y vuelve a intentarlo.'
+        );
         return;
       }
 
@@ -332,6 +370,12 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
     setSuccessMessage('');
 
     try {
+      const sessionError = await checkAdminSession();
+      if (sessionError) {
+        setManualError(sessionError);
+        return;
+      }
+
       const email = normalizeEmail(manualForm.email);
       const amount = Number(manualForm.amount);
       const courseId = Number(manualForm.courseId);
@@ -352,7 +396,8 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
         .select('id, full_name, email, phone')
-        .eq('email', email)
+        .ilike('email', email)
+        .limit(1)
         .maybeSingle();
 
       if (profileError) {
@@ -363,30 +408,24 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         throw new Error(`No se encontró ninguna cuenta con el email: ${email}`);
       }
 
-      const { data: existing, error: existingError } = await supabase
+      // Puede haber más de una fila (intentos anteriores): nos quedamos con la
+      // más reciente en vez de usar maybeSingle, que falla si hay duplicados.
+      const { data: existingRows, error: existingError } = await supabase
         .from('purchases')
         .select('id, status')
         .eq('user_id', profile.id)
         .eq('course_id', courseId)
-        .maybeSingle();
+        .order('created_at', { ascending: false })
+        .limit(1);
 
       if (existingError) {
         throw new Error('Error revisando compras anteriores: ' + existingError.message);
       }
 
+      const existing = existingRows?.[0];
+
       if (existing && existing.status === 'approved') {
         throw new Error('Este estudiante ya tiene el curso aprobado.');
-      }
-
-      if (existing) {
-        const { error: deleteError } = await supabase
-          .from('purchases')
-          .delete()
-          .eq('id', existing.id);
-
-        if (deleteError) {
-          throw new Error('No se pudo reemplazar la compra anterior: ' + deleteError.message);
-        }
       }
 
       const referenceText = manualForm.reference.trim();
@@ -394,21 +433,49 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
         ? `${profile.full_name || 'Estudiante'} - ${email} - ${referenceText}`
         : `${profile.full_name || 'Estudiante'} - ${email}`;
 
-      const { error: insertError } = await supabase
-        .from('purchases')
-        .insert({
-          user_id: profile.id,
-          course_id: courseId,
-          payment_method: manualForm.method,
-          payment_reference: finalReference,
-          payment_proof_url: null,
-          amount,
-          currency: 'USD',
-          status: 'approved',
-        });
+      const purchaseFields = {
+        user_id: profile.id,
+        course_id: courseId,
+        payment_method: manualForm.method,
+        payment_reference: finalReference,
+        amount,
+        currency: 'USD',
+        status: 'approved' as const,
+      };
 
-      if (insertError) {
-        throw new Error('Error al registrar: ' + insertError.message);
+      if (existing) {
+        // Reutilizamos la fila existente: si el guardado fallara, el estudiante
+        // no pierde lo que ya tenía (antes se borraba primero y se insertaba después).
+        const { data: updatedRows, error: updateError } = await supabase
+          .from('purchases')
+          .update(purchaseFields)
+          .eq('id', existing.id)
+          .select('id');
+
+        if (updateError) {
+          throw new Error('Error al activar el acceso: ' + updateError.message);
+        }
+
+        if (!updatedRows || updatedRows.length === 0) {
+          throw new Error(
+            'La base de datos no confirmó la activación (permisos de administrador o registro no encontrado). Cierra sesión, entra de nuevo y reinténtalo.'
+          );
+        }
+      } else {
+        const { data: insertedRows, error: insertError } = await supabase
+          .from('purchases')
+          .insert({ ...purchaseFields, payment_proof_url: null })
+          .select('id');
+
+        if (insertError) {
+          throw new Error('Error al registrar: ' + insertError.message);
+        }
+
+        if (!insertedRows || insertedRows.length === 0) {
+          throw new Error(
+            'La base de datos no confirmó el registro. Revisa los permisos de administrador e inténtalo otra vez.'
+          );
+        }
       }
 
       setManualSuccess(`✅ ¡Listo! ${profile.full_name || email} ahora tiene acceso a "${selectedCourse.title}"`);
